@@ -4,7 +4,9 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import IngredientListing from "./IngredientListing.tsx";
+import RecipeNameAndType from "./RecipeNameAndType.tsx";
+import RecipeInstructions from "./RecipeInstructions.tsx";
+import RecipeIngredients from "./RecipeIngredients.tsx";
 import "./RecipeAdd.css";
 
 interface Ingredient {
@@ -35,24 +37,16 @@ interface OkResponse {
 const RecipeAdd = () => {
     const navigate = useNavigate();
     const [ingredientCount, setIngredientCount] = useState<number>(1);
-    const [ingredients, setIngredients] = useState<React.ReactElement[]>([
-        <IngredientListing id={ingredientCount} />,
-    ]);
     const [name, setName] = useState<string>("");
     const [type, setType] = useState<string>("");
     const [steps, setSteps] = useState<string>("Step 1.");
 
     const addIngredientListing = () => {
         setIngredientCount((current) => current + 1);
-        setIngredients(
-            // ingredientCount+1 is a workaround for state shenanigans
-            ingredients.concat([<IngredientListing id={ingredientCount+1} />]),
-        );
     };
 
     const removeIngredientListing = () => {
         if (ingredientCount > 1) {
-            setIngredients((current) => current.slice(0, -1));
             setIngredientCount((current) => current - 1);
         }
     };
@@ -125,60 +119,22 @@ const RecipeAdd = () => {
                 <div className="recipeAddGrid">
                     <div className="recipeFields">
                         <h2>Recipe Details</h2>
-                        <div className="details container">
-                            <div className="formField">
-                                <label>Recipe Name</label>
-                                <input
-                                    type="text"
-                                    name="name"
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                />
-                            </div>
-                            <div className="formField">
-                                <label>Type</label>
-                                <select
-                                    name="type"
-                                    value={type}
-                                    onChange={(e) => setType(e.target.value)}>
-                                    <option value="Main">Main</option>
-                                    <option value="Side">Side</option>
-                                    <option value="Dessert">Dessert</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div className="container">
-                            <div className="formField">
-                                <label>Recipe Instructions</label>
-                                <textarea
-                                    name="steps"
-                                    value={steps}
-                                    rows={20}
-                                    onChange={(e) => setSteps(e.target.value)}
-                                />
-                            </div>
-                        </div>
+                        <RecipeNameAndType
+                            name={name}
+                            type={type}
+                            onNameChange={setName}
+                            onTypeChange={setType}
+                        />
+                        <RecipeInstructions
+                            steps={steps}
+                            onStepsChange={setSteps}
+                        />
                     </div>
-                    <div className="ingredientFields">
-                        <h2>Ingredients</h2>
-                        <div className="container">
-                            {ingredients}
-                            <div>
-                                <button
-                                    type="button"
-                                    onClick={addIngredientListing}
-                                    className="ingredientButton">
-                                    Add Ingredient
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={removeIngredientListing}
-                                    className="ingredientButton">
-                                    Remove Ingredient
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    <RecipeIngredients
+                        ingredientCount={ingredientCount}
+                        onAdd={addIngredientListing}
+                        onRemove={removeIngredientListing}
+                    />
                     <div className="formButtons">
                         <Link to="/" className="no">
                             <button type="button" className="cancelButton">
