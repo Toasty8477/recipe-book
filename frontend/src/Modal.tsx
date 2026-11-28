@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from "react";
 
 interface ModalProps {
-    isOpen: boolean
-    children: React.ReactElement
+    isOpen: boolean;
+    children: React.ReactElement;
 }
 
 const Modal = ({ isOpen, children }: ModalProps) => {
@@ -10,22 +10,20 @@ const Modal = ({ isOpen, children }: ModalProps) => {
 
     useEffect(() => {
         if (!isOpen) {
-            return
+            return;
         }
-        const dialog = ref.current
+        const dialog = ref.current;
         // Null protection
         if (!dialog) {
-            return
+            return;
         }
-        dialog.showModal()
+        dialog.showModal();
         return () => {
-            dialog.close()
-        }
-    }, [isOpen])
+            dialog.close();
+        };
+    }, [isOpen]);
 
-    return (
-        <dialog ref={ref}>{children}</dialog>
-    )
-}
+    return <dialog ref={ref}>{children}</dialog>;
+};
 
-export default Modal
+export default Modal;

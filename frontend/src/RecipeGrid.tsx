@@ -43,8 +43,10 @@ const RecipeGrid = () => {
     }, [updateListing]);
 
     const update = () => {
-        setUpdateListing(e => {return !e})
-    }
+        setUpdateListing((e) => {
+            return !e;
+        });
+    };
 
     if (error) {
         const errorStatus = error.substring(0, 2);
@@ -68,13 +70,13 @@ const RecipeGrid = () => {
                 <h1>Recipes</h1>
                 <div className="mainGrid">
                     {recipes.map((recipe: RecipeData) => (
-                            <RecipeCard
-                                name={recipe.name}
-                                type={recipe.type}
-                                id={recipe.id}
-                                updateHook={update}
-                                key={recipe.id}
-                            />
+                        <RecipeCard
+                            name={recipe.name}
+                            type={recipe.type}
+                            id={recipe.id}
+                            updateHook={update}
+                            key={recipe.id}
+                        />
                     ))}
                 </div>
                 <Link to="/add" className="addButton">

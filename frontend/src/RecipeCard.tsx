@@ -10,7 +10,7 @@ interface RecipeCardProps {
     name: string;
     type: string;
     id: number;
-    updateHook: Function
+    updateHook: Function;
 }
 
 const RecipeCard = ({ name, type, id, updateHook }: RecipeCardProps) => {

@@ -88,28 +88,39 @@ const RecipeView = () => {
         setEditError(undefined);
 
         fetch(`http://localhost:8000/recipe?id=${recipe.id}`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name: draftName, type: draftType, steps: draftSteps }),
-            })
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: draftName,
+                type: draftType,
+                steps: draftSteps,
+            }),
+        })
             .then((response) => {
                 if (!response.ok) {
                     return response.json().then((body) => {
-                        throw new Error(body.detail ?? `Request failed (${response.status})`);
+                        throw new Error(
+                            body.detail ??
+                                `Request failed (${response.status})`,
+                        );
                     });
                 }
             })
             .then(() => {
                 setRecipe((current: Recipe) => ({
-                ...current,
-                name: draftName,
-                type: draftType,
-                steps: draftSteps,
+                    ...current,
+                    name: draftName,
+                    type: draftType,
+                    steps: draftSteps,
                 }));
                 setIsOpen(false);
             })
             .catch((saveError) => {
-                setEditError(saveError instanceof Error ? saveError.message : "Unable to save recipe");
+                setEditError(
+                    saveError instanceof Error
+                        ? saveError.message
+                        : "Unable to save recipe",
+                );
             })
             .finally(() => {
                 setIsSaving(false);
@@ -167,8 +178,8 @@ const RecipeView = () => {
                         })}
                     </div>
                     <button onClick={openEditor} className="related">
-                    Edit
-                </button>
+                        Edit
+                    </button>
                 </div>
                 <Modal
                     isOpen={isOpen}
@@ -185,10 +196,15 @@ const RecipeView = () => {
                                 onStepsChange={setDraftSteps}
                             />
                             {editError && <p role="alert">{editError}</p>}
-                            <button type="button" onClick={() => setIsOpen(false)} disabled={isSaving}>
+                            <button
+                                type="button"
+                                onClick={() => setIsOpen(false)}
+                                disabled={isSaving}>
                                 Cancel
                             </button>
-                            <button type="submit" disabled={isSaving || draftName.trim() === ""}>
+                            <button
+                                type="submit"
+                                disabled={isSaving || draftName.trim() === ""}>
                                 {isSaving ? "Saving..." : "Save"}
                             </button>
                         </form>
