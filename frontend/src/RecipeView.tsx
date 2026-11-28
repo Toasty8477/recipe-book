@@ -4,6 +4,9 @@
 
 import { useState, useEffect } from "react";
 import "./RecipeView.css";
+import Modal from "./Modal";
+import RecipeNameAndType from "./RecipeNameAndType";
+import RecipeInstructions from "./RecipeInstructions";
 
 interface Ingredient {
     name: string;
@@ -31,6 +34,13 @@ const RecipeView = () => {
     const [recipe, setRecipe] = useState<Recipe | any>();
     const [related, setRelated] = useState<Relation[]>([]);
     const [error, setError] = useState<string>();
+
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [draftName, setDraftName] = useState<string>("");
+    const [draftType, setDraftType] = useState<string>("");
+    const [draftSteps, setDraftSteps] = useState<string>("");
+    const [editError, setEditError] = useState<string>();
+    const [isSaving, setIsSaving] = useState<boolean>(false);
 
     const urlParams = new URLSearchParams(window.location.search);
     const recipeId = urlParams.get("id");
@@ -64,6 +74,47 @@ const RecipeView = () => {
                 setIsLoaded(true);
             });
     }, []);
+
+    const openEditor = () => {
+        setDraftName(recipe.name);
+        setDraftType(recipe.type);
+        setDraftSteps(recipe.steps);
+        setEditError(undefined);
+        setIsOpen(true);
+    };
+
+    const saveRecipeDetails = () => {
+        setIsSaving(true);
+        setEditError(undefined);
+
+        fetch(`http://localhost:8000/recipe?id=${recipe.id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: draftName, type: draftType, steps: draftSteps }),
+            })
+            .then((response) => {
+                if (!response.ok) {
+                    return response.json().then((body) => {
+                        throw new Error(body.detail ?? `Request failed (${response.status})`);
+                    });
+                }
+            })
+            .then(() => {
+                setRecipe((current: Recipe) => ({
+                ...current,
+                name: draftName,
+                type: draftType,
+                steps: draftSteps,
+                }));
+                setIsOpen(false);
+            })
+            .catch((saveError) => {
+                setEditError(saveError instanceof Error ? saveError.message : "Unable to save recipe");
+            })
+            .finally(() => {
+                setIsSaving(false);
+            });
+    };
 
     if (error) {
         const errorStatus = error.substring(0, 2);
@@ -115,7 +166,34 @@ const RecipeView = () => {
                             );
                         })}
                     </div>
+                    <button onClick={openEditor} className="related">
+                    Edit
+                </button>
                 </div>
+                <Modal
+                    isOpen={isOpen}
+                    children={
+                        <form action={saveRecipeDetails}>
+                            <RecipeNameAndType
+                                name={draftName}
+                                type={draftType}
+                                onNameChange={setDraftName}
+                                onTypeChange={setDraftType}
+                            />
+                            <RecipeInstructions
+                                steps={draftSteps}
+                                onStepsChange={setDraftSteps}
+                            />
+                            {editError && <p role="alert">{editError}</p>}
+                            <button type="button" onClick={() => setIsOpen(false)} disabled={isSaving}>
+                                Cancel
+                            </button>
+                            <button type="submit" disabled={isSaving || draftName.trim() === ""}>
+                                {isSaving ? "Saving..." : "Save"}
+                            </button>
+                        </form>
+                    }
+                />
             </>
         );
     }

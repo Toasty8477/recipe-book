@@ -15,3 +15,8 @@ class RecipeModel(BaseModel):
     type: str
     steps: str
     ingredients: list[IngredientModel]
+
+class RecipeDetailsModel(BaseModel):
+    name: str
+    type: str
+    steps: str

@@ -110,6 +110,19 @@ def get_recipes_by_name(connection, name):
     connection.commit()
     return ret
 
+def update_recipe_details(connection, recipe_id, recipe_name, recipe_type, instructions):
+    query = "UPDATE recipe SET recipe_name = %s, recipe_type = %s, instructions = %s WHERE recipe_id = %s"
+    cursor = connection.cursor()
+
+    try:
+        cursor.execute(query, (recipe_name, recipe_type, instructions, recipe_id))
+        connection.commit()
+    except mysql.connector.Error:
+        connection.rollback()
+        raise
+    finally:
+        cursor.close()
+
 def get_related_recipes(connection, recipe_id):
     query = ("SELECT main.recipe_id, main.recipe_name, side.recipe_id, "
                 "side.recipe_name, side.recipe_type FROM recipe AS main "

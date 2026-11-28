@@ -7,9 +7,9 @@ from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from mysql.connector import Error as MySQLError
 
-from database_functions import connect_to_db, add_ingredient, get_all_recipes, get_recipe_by_id, get_related_recipes, add_recipe, get_recipes_by_name, remove_recipe
+from database_functions import connect_to_db, add_ingredient, get_all_recipes, get_recipe_by_id, get_related_recipes, add_recipe, get_recipes_by_name, update_recipe_details, remove_recipe
 
-from pydantic_defs import IngredientModel, RecipeModel
+from pydantic_defs import IngredientModel, RecipeModel, RecipeDetailsModel
 from ingredient import Ingredient
 from recipe import Recipe
 from relation import Relation
@@ -153,6 +153,23 @@ def add_recipe_route(recipe: RecipeModel, response: Response):
             "ingredients": recipe.ingredients
         }
     }
+
+@app.put("/recipe")
+def update_recipe_route(recipe: RecipeDetailsModel, id: int = 0):
+    global db_connection
+
+    if id <= 0:
+        raise HTTPException(status_code=400, detail="id parameter less than 1 or not specified")
+
+    try:
+        existing_recipes = get_recipes_by_name(db_connection, recipe.name)
+        if any(existing[0] != id for existing in existing_recipes):
+            raise HTTPException(status_code=409, detail="A recipe with the same name already exists")
+        update_recipe_details(db_connection, id, recipe.name, recipe.type, recipe.steps)
+    except MySQLError:
+        raise HTTPException(status_code=500, detail="A database error occurred while updating recipe")
+
+    return {"message": "Recipe updated successfully"}
 
 @app.delete("/recipe", status_code=204)
 def delete_recipe_route(id: int = 0):
