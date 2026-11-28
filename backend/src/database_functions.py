@@ -71,6 +71,7 @@ def add_recipe(connection, recipe_name, recipe_type, instructions, ingredients: 
 
     except mysql.connector.Error as e:
         connection.rollback()
+        raise e
 
     finally:
         cursor.close()
