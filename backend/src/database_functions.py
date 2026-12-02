@@ -102,7 +102,7 @@ def get_recipe_by_id(connection, recipe_id):
     return ret
 
 def get_recipes_by_name(connection, name):
-    query = "SELECT recipe_id, recipe_name, recipe_type FROM recipe WHERE recipe_name = %s"
+    query = "SELECT recipe_id, recipe_name, recipe_type FROM recipe WHERE recipe_name LIKE %s%"
     cursor = connection.cursor()
     cursor.execute(query, (name,))
     ret = cursor.fetchall()
