@@ -11,7 +11,7 @@ def connect_to_db(connection=None):
     if connection is None or not connection.is_connected():
         connection = mysql.connector.connect(
             host=os.getenv("DB_HOST", "localhost"),
-            user=os.getenv("DB_USER", "root"),
+            user=os.getenv("DB_USER", "cook"),
             password=os.getenv("DB_PASSWORD", ""),
             database="recipe_book"
         )
@@ -44,12 +44,12 @@ def add_ingredient(connection, ingredient_name, ingredient_type):
 
 
 def get_ingredient(connection, ingredient_name):
-    query = "SELECT name FROM ingredients WHERE name = %s"
+    query = "SELECT ingredient_name FROM ingredient WHERE ingredient_name = %s"
     cursor = connection.cursor()
     cursor.execute(query, (ingredient_name,))
+    ret = cursor.fetchall()
     if cursor.rowcount == 0:
         return None
-    ret = cursor.fetchone()
     connection.commit()
     return ret
 
@@ -102,7 +102,7 @@ def get_recipe_by_id(connection, recipe_id):
     return ret
 
 def get_recipes_by_name(connection, name):
-    query = "SELECT recipe_id, recipe_name, recipe_type FROM recipe WHERE recipe_name LIKE %s%"
+    query = "SELECT recipe_id, recipe_name, recipe_type FROM recipe WHERE recipe_name = %s"
     cursor = connection.cursor()
     cursor.execute(query, (name,))
     ret = cursor.fetchall()
@@ -153,3 +153,11 @@ def remove_recipe(connection, recipe_id: int):
         cursor.close()
 
     return True
+
+def add_relation(connection, recipe_1_id: int, recipe_2_id: int):
+    query = ("INSERT INTO goes_with VALUES (%s, %s), (%s, %s);")
+    pass
+
+def remove_relation(connection, recipe_1_id: int, recipe_2_id: int):
+    query = ("DELETE FROM goes_with WHERE dish_1_id = %s AND dish_2_id = %s;")
+    pass
