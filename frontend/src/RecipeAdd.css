@@ -54,7 +54,7 @@
 }
 
 .submitButton {
-    background-color: green;
+    background-color: var(--accent);
     width: 100%;
     height: fit-content;
     padding: 2rem;
@@ -63,7 +63,7 @@
 }
 
 .cancelButton {
-    background-color: red;
+    background-color: var(--danger);
     width: 100%;
     height: fit-content;
     padding: 2rem;
