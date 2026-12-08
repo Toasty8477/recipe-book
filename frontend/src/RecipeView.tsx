@@ -7,6 +7,7 @@ import "./RecipeView.css";
 import Modal from "./Modal";
 import RecipeNameAndType from "./RecipeNameAndType";
 import RecipeInstructions from "./RecipeInstructions";
+import { Link } from "react-router-dom";
 
 interface Ingredient {
     name: string;
@@ -171,8 +172,17 @@ const RecipeView = () => {
                         {related.map((relation: Relation) => {
                             return (
                                 <>
-                                    <p>{relation.name}</p>
-                                    <p>{relation.type}</p>
+                                    <Link
+                                        to={{
+                                            pathname: "/recipe",
+                                            search: `?id=${relation.id}`,
+                                        }}
+                                        className="unhighlighted">
+                                        <div>
+                                            <p>{relation.name}</p>
+                                            <p>{relation.type}</p>
+                                        </div>
+                                    </Link>
                                 </>
                             );
                         })}
