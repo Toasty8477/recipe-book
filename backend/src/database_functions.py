@@ -139,9 +139,11 @@ def get_related_recipes(connection, recipe_id):
 def remove_recipe(connection, recipe_id: int):
     query1 = "DELETE FROM recipe WHERE recipe_id = %s"
     query2 = "DELETE FROM used_in WHERE recipe_id = %s"
+    query3 = "DELETE FROM goes_with WHERE dish_1_id = %s OR dish_2_id = %s"
     cursor = connection.cursor()
 
     try:
+        cursor.execute(query3, (recipe_id, recipe_id))
         cursor.execute(query2, (recipe_id,))
         cursor.execute(query1, (recipe_id,))
         connection.commit()
