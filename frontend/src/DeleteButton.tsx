@@ -7,18 +7,20 @@ interface Props {
 
 const DeleteButton = ({ id, updateHook }: Props) => {
     const deleteItem = () => {
-        fetch(`http://localhost:8000/recipe?id=${id}`, {
-            method: "DELETE",
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(`${res.status}`);
-                }
-                updateHook();
+        if (window.confirm("Are you sure you want to delete this recipe?")) {
+            fetch(`http://localhost:8000/recipe?id=${id}`, {
+                method: "DELETE",
             })
-            .catch((err) => {
-                console.log(err);
-            });
+                .then((res) => {
+                    if (!res.ok) {
+                        throw new Error(`${res.status}`);
+                    }
+                    updateHook();
+                })
+                .catch((err) => {
+                    console.log(err);
+                });
+        }
     };
 
     return (
