@@ -167,28 +167,31 @@ const RecipeView = () => {
                             );
                         })}
                     </div>
-                    <div className="related">
+                    <div>
                         <h3>More Recipes</h3>
-                        {related.map((relation: Relation) => {
-                            return (
-                                <>
+                        <div className="related">
+                            {!related.length ? (
+                                <p>None</p>
+                            ) : (
+                                related.map((relation: Relation) => (
                                     <Link
+                                        key={relation.id}
                                         to={{
                                             pathname: "/recipe",
                                             search: `?id=${relation.id}`,
                                         }}
                                         className="unhighlighted">
-                                        <div>
+                                        <div className="relation">
                                             <p>{relation.name}</p>
                                             <p>{relation.type}</p>
                                         </div>
                                     </Link>
-                                </>
-                            );
-                        })}
+                                ))
+                            )}
+                        </div>
                     </div>
-                    <button onClick={openEditor} className="related">
-                        Edit
+                    <button onClick={openEditor} className="editButton">
+                        <h3>Edit</h3>
                     </button>
                 </div>
                 <Modal

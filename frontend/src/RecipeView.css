@@ -33,7 +33,19 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/. */
     padding: 1rem;
     background-color: var(--accent-bg);
     border-radius: 1rem;
-    grid-column: 1 / span 2;
+    border: 0;
+    display: flex;
+    flex-direction: horizontal;
+}
+
+.relation {
+    margin: 0.5rem;
+}
+
+.editButton {
+    padding: 1rem;
+    background-color: var(--accent-bg);
+    border-radius: 1rem;
     border: 0;
 }
 
