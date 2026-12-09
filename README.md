@@ -1,4 +1,4 @@
-# recipe-book
+# Recipe Book
 
 ## What
 
