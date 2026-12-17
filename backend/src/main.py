@@ -30,8 +30,10 @@ app.add_middleware(
 
 db_connection = None
 
+app.frontend("/", directory="../../frontend/dist")
+
 # Basic route to test the API
-@app.get("/")
+@app.get("/health")
 async def root():
     return {"message": "Your API connection is working"}
 
@@ -188,7 +190,7 @@ def delete_recipe_route(id: int = 0):
 @app.on_event("startup")
 def startup_event():
     global db_connection
-    db_connection = connect_to_db()
+    #db_connection = connect_to_db()
 
 def main():
     # Connect to the database
