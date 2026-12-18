@@ -30,7 +30,7 @@ app.add_middleware(
 
 db_connection = None
 
-app.frontend("/", directory="../../frontend/dist")
+app.frontend("/", directory="../dist")
 
 # Basic route to test the API
 @app.get("/health")
@@ -193,13 +193,7 @@ def startup_event():
     #db_connection = connect_to_db()
 
 def main():
-    # Connect to the database
-    try:
-        db_connection = connect_to_db(connection=db_connection)
-    except MySQLError as e:
-        print(f"Error connecting to MySQL: {e}")
-        # Application cannot run without a database connection, so exit with an error code
-        sys.exit(1)
+    print("Started server")
         
 
 if __name__ == "__main__":
